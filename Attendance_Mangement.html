@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --primary-color: #4361ee;
+      --secondary-color: #3f37c9;
+      --accent-color: #4cc9f0;
+      --light-bg: #f8f9fa;
+      --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+    
+    body {
+      background-color: var(--light-bg);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .container {
+      max-width: 1200px;
+    }
+    
+    .card {
+      border: none;
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+    }
+    
+    .card:hover {
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .header {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+    
+    .form-select, .form-control {
+      border-radius: 8px;
+      padding: 10px 15px;
+      border: 1px solid #e0e0e0;
+    }
+    
+    .form-select:focus, .form-control:focus {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 0.25rem rgba(76, 201, 240, 0.25);
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--secondary-color);
+    }
+    
+    .btn-success {
+      background-color: #4caf50;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    
+    .btn-success:hover {
+      background-color: #3e8e41;
+      transform: translateY(-2px);
+    }
+    
+    .table {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    
+    .table thead {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .table th {
+      padding: 15px;
+      font-weight: 500;
+    }
+    
+    .table td {
+      padding: 12px 15px;
+      vertical-align: middle;
+    }
+    
+    .student-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+    
+    .student-info {
+      display: flex;
+      align-items: center;
+    }
+    
+    .search-box {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+    
+    .search-box i {
+      position: absolute;
+      left: 15px;
+      top: 12px;
+      color: #6c757d;
+    }
+    
+    .search-box input {
+      padding-left: 40px;
+    }
+    
+    .attendance-radio {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .attendance-radio .form-check {
+      margin: 0;
+    }
+    
+    .attendance-radio .form-check-input {
+      width: 18px;
+      height: 18px;
+      margin-top: 0;
+      margin-right: 5px;
+    }
+    
+    .attendance-radio .form-check-label {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    
+    .form-check-input:checked[type="radio"] {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+    
+    .present-radio .form-check-label {
+      color: #155724;
+    }
+    
+    .absent-radio .form-check-label {
+      color: #721c24;
+    }
+    
+    .late-radio .form-check-label {
+      color: #856404;
+    }
+    
+    @media (max-width: 768px) {
+      .attendance-radio {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4">
+    <div class="header text-center">
+      <h1><i class="bi bi-clipboard2-check"></i> Attendance Management</h1>
+      <p class="mb-0">Track and manage student attendance efficiently</p>
+    </div>
+    
+    <div class="card p-4 mb-4">
+      <div class="row">
+        <div class="col-md-6 mb-3 mb-md-0">
+          <label for="class-select" class="form-label fw-bold">Select Class</label>
+          <select id="class-select" class="form-select">
+            <option value="">-- Choose Class --</option>
+            <option value="class1">Class 10A</option>
+            <option value="class2">Class 10B</option>
+            <option value="class3">Class 11A</option>
+            <option value="class4">Class 11B</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label for="date-select" class="form-label fw-bold">Select Date</label>
+          <input type="date" id="date-select" class="form-control" value="">
+        </div>
+      </div>
+    </div>
+    
+    <div class="card p-4 mb-4">
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="text" id="student-search" class="form-control" placeholder="Search students...">
+      </div>
+      
+      <div class="table-responsive">
+        <form id="attendance-form">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th style="width: 40%">Student</th>
+                <th style="width: 20%">Roll No.</th>
+                <th style="width: 40%">Status</th>
+              </tr>
+            </thead>
+            <tbody id="student-list">
+              <!-- Student rows will be dynamically inserted here -->
+              <tr>
+                <td>
+                  <div class="student-info">
+                    <div class="student-avatar">JD</div>
+                    <div>John Doe</div>
+                  </div>
+                </td>
+                <td>101</td>
+                <td>
+                  <div class="attendance-radio">
+                    <div class="form-check present-radio">
+                      <input class="form-check-input" type="radio" name="attendance-101" id="present-101" value="present" checked>
+                      <label class="form-check-label" for="present-101">
+                        <i class="bi bi-check-circle-fill me-1"></i> Present
+                      </label>
+                    </div>
+                    <div class="form-check absent-radio">
+                      <input class="form-check-input" type="radio" name="attendance-101" id="absent-101" value="absent">
+                      <label class="form-check-label" for="absent-101">
+                        <i class="bi bi-x-circle-fill me-1"></i> Absent
+                      </label>
+                    </div>
+                    <div class="form-check late-radio">
+                      <input class="form-check-input" type="radio" name="attendance-101" id="late-101" value="late">
+                      <label class="form-check-label" for="late-101">
+                        <i class="bi bi-clock-fill me-1"></i> Late
+                      </label>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="student-info">
+                    <div class="student-avatar">AS</div>
+                    <div>Alice Smith</div>
+                  </div>
+                </td>
+                <td>102</td>
+                <td>
+                  <div class="attendance-radio">
+                    <div class="form-check present-radio">
+                      <input class="form-check-input" type="radio" name="attendance-102" id="present-102" value="present">
+                      <label class="form-check-label" for="present-102">
+                        <i class="bi bi-check-circle-fill me-1"></i> Present
+                      </label>
+                    </div>
+                    <div class="form-check absent-radio">
+                      <input class="form-check-input" type="radio" name="attendance-102" id="absent-102" value="absent" checked>
+                      <label class="form-check-label" for="absent-102">
+                        <i class="bi bi-x-circle-fill me-1"></i> Absent
+                      </label>
+                    </div>
+                    <div class="form-check late-radio">
+                      <input class="form-check-input" type="radio" name="attendance-102" id="late-102" value="late">
+                      <label class="form-check-label" for="late-102">
+                        <i class="bi bi-clock-fill me-1"></i> Late
+                      </label>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="student-info">
+                    <div class="student-avatar">RJ</div>
+                    <div>Robert Johnson</div>
+                  </div>
+                </td>
+                <td>103</td>
+                <td>
+                  <div class="attendance-radio">
+                    <div class="form-check present-radio">
+                      <input class="form-check-input" type="radio" name="attendance-103" id="present-103" value="present">
+                      <label class="form-check-label" for="present-103">
+                        <i class="bi bi-check-circle-fill me-1"></i> Present
+                      </label>
+                    </div>
+                    <div class="form-check absent-radio">
+                      <input class="form-check-input" type="radio" name="attendance-103" id="absent-103" value="absent">
+                      <label class="form-check-label" for="absent-103">
+                        <i class="bi bi-x-circle-fill me-1"></i> Absent
+                      </label>
+                    </div>
+                    <div class="form-check late-radio">
+                      <input class="form-check-input" type="radio" name="attendance-103" id="late-103" value="late" checked>
+                      <label class="form-check-label" for="late-103">
+                        <i class="bi bi-clock-fill me-1"></i> Late
+                      </label>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="text-muted">Showing <span id="student-count">3</span> students</div>
+            <button type="submit" class="btn btn-success">
+              <i class="bi bi-save"></i> Save Attendance
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    <div class="card p-4">
+      <h5 class="mb-3"><i class="bi bi-bar-chart"></i> Today's Summary</h5>
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <div class="p-3 bg-light rounded-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="mb-1 text-muted">Present</h6>
+                <h3 class="mb-0 text-success" id="present-count">1</h3>
+              </div>
+              <div class="bg-success bg-opacity-10 p-3 rounded">
+                <i class="bi bi-check-circle-fill text-success"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="p-3 bg-light rounded-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="mb-1 text-muted">Absent</h6>
+                <h3 class="mb-0 text-danger" id="absent-count">1</h3>
+              </div>
+              <div class="bg-danger bg-opacity-10 p-3 rounded">
+                <i class="bi bi-x-circle-fill text-danger"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="p-3 bg-light rounded-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="mb-1 text-muted">Late</h6>
+                <h3 class="mb-0 text-warning" id="late-count">1</h3>
+              </div>
+              <div class="bg-warning bg-opacity-10 p-3 rounded">
+                <i class="bi bi-clock-fill text-warning"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script src="Attendance_Mangement.js"></script>
+</body>
+</html>
