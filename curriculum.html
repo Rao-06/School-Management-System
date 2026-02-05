@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curriculum Manager | School Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <style>
+    :root {
+      --primary-color: #4361ee;
+      --secondary-color: #3a0ca3;
+      --accent-color: #f72585;
+      --light-color: #f8f9fa;
+      --success-color: #4cc9f0;
+    }
+
+    body {
+      background-color: #f5f7fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .curriculum-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .curriculum-header {
+      background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+      color: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    .curriculum-header h2 {
+      font-weight: 700;
+      margin-bottom: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .curriculum-header h2 i {
+      margin-right: 12px;
+    }
+
+    .card-form {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .form-title {
+      color: var(--secondary-color);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-title i {
+      margin-right: 10px;
+      color: var(--primary-color);
+    }
+
+    .form-control, .form-select {
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e0e0e0;
+      transition: all 0.3s;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.15);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem 1.5rem;
+      font-weight: 500;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .btn-primary i {
+      margin-right: 8px;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .subject-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+      border-left: 4px solid var(--primary-color);
+    }
+
+    .subject-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .subject-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .subject-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--secondary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .subject-code {
+      color: #6c757d;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .subject-credits {
+      background-color: rgba(67, 97, 238, 0.1);
+      color: var(--primary-color);
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+
+    .subject-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .action-btn {
+      border: none;
+      background: transparent;
+      color: var(--secondary-color);
+      padding: 0.5rem;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .action-btn:hover {
+      background-color: rgba(67, 97, 238, 0.1);
+      color: var(--primary-color);
+      transform: scale(1.1);
+    }
+
+    .action-btn.delete {
+      color: var(--accent-color);
+    }
+
+    .action-btn.delete:hover {
+      background-color: rgba(247, 37, 133, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .curriculum-container {
+        padding: 1rem;
+      }
+      
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="curriculum-container">
+    <div class="mb-3">
+      <a href="dashboard.html" class="btn btn-outline-primary">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+      </a>
+    </div>
+
+    <header class="curriculum-header animate__animated animate__fadeIn">
+      <h2><i class="fas fa-book"></i> Curriculum Manager</h2>
+    </header>
+
+    <div class="card-form animate__animated animate__fadeInUp">
+      <h4 class="form-title"><i class="fas fa-plus-circle"></i> Add New Subject</h4>
+      <form id="subject-form">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="subject-name" class="form-label">Subject Name</label>
+            <input type="text" id="subject-name" class="form-control" placeholder="e.g. Mathematics" required>
+          </div>
+          <div class="col-md-3">
+            <label for="subject-code" class="form-label">Subject Code</label>
+            <input type="text" id="subject-code" class="form-control" placeholder="e.g. MATH-101" required>
+          </div>
+          <div class="col-md-3">
+            <label for="subject-credits" class="form-label">Credits</label>
+            <input type="number" id="subject-credits" class="form-control" placeholder="3" min="1" max="10" required>
+          </div>
+          <div class="col-md-12">
+            <label for="subject-description" class="form-label">Description (Optional)</label>
+            <textarea id="subject-description" class="form-control" rows="2" placeholder="Brief description of the subject"></textarea>
+          </div>
+          <div class="col-md-12">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-plus"></i> Add Subject
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="animate__animated animate__fadeInUp animate__delay-1s">
+      <h4 class="mb-4" style="color: var(--secondary-color); font-weight: 600;">
+        <i class="fas fa-list me-2"></i>All Subjects
+      </h4>
+      
+      <div class="subject-grid" id="subject-list">
+        <!-- Sample subjects -->
+        <div class="subject-card">
+          <div class="subject-icon">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <div class="subject-name">Mathematics</div>
+          <div class="subject-code">MATH-101</div>
+          <span class="subject-credits">4 Credits</span>
+          <p class="text-muted small mb-0">Algebra, Geometry, and Calculus fundamentals</p>
+          <div class="subject-actions">
+            <button class="action-btn" title="Edit">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="action-btn" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="action-btn delete" title="Delete">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="subject-card">
+          <div class="subject-icon">
+            <i class="fas fa-flask"></i>
+          </div>
+          <div class="subject-name">Chemistry</div>
+          <div class="subject-code">CHEM-101</div>
+          <span class="subject-credits">4 Credits</span>
+          <p class="text-muted small mb-0">Organic and inorganic chemistry principles</p>
+          <div class="subject-actions">
+            <button class="action-btn" title="Edit">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="action-btn" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="action-btn delete" title="Delete">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="subject-card">
+          <div class="subject-icon">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div class="subject-name">English Literature</div>
+          <div class="subject-code">ENG-101</div>
+          <span class="subject-credits">3 Credits</span>
+          <p class="text-muted small mb-0">Classic and modern literature studies</p>
+          <div class="subject-actions">
+            <button class="action-btn" title="Edit">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="action-btn" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="action-btn delete" title="Delete">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="subject-card">
+          <div class="subject-icon">
+            <i class="fas fa-atom"></i>
+          </div>
+          <div class="subject-name">Physics</div>
+          <div class="subject-code">PHY-101</div>
+          <span class="subject-credits">4 Credits</span>
+          <p class="text-muted small mb-0">Mechanics, electricity, and modern physics</p>
+          <div class="subject-actions">
+            <button class="action-btn" title="Edit">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="action-btn" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="action-btn delete" title="Delete">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("subject-form");
+      const subjectList = document.getElementById("subject-list");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("subject-name").value.trim();
+        const code = document.getElementById("subject-code").value.trim();
+        const credits = document.getElementById("subject-credits").value;
+        const description = document.getElementById("subject-description").value.trim() || "No description provided";
+
+        if (!name || !code || !credits) {
+          alert("Please fill in all required fields.");
+          return;
+        }
+
+        const subjectCard = document.createElement("div");
+        subjectCard.className = "subject-card animate__animated animate__fadeIn";
+        subjectCard.innerHTML = `
+          <div class="subject-icon">
+            <i class="fas fa-book"></i>
+          </div>
+          <div class="subject-name">${name}</div>
+          <div class="subject-code">${code}</div>
+          <span class="subject-credits">${credits} Credits</span>
+          <p class="text-muted small mb-0">${description}</p>
+          <div class="subject-actions">
+            <button class="action-btn edit-btn" title="Edit">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="action-btn view-btn" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="action-btn delete delete-btn" title="Delete">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+        `;
+
+        subjectList.appendChild(subjectCard);
+        form.reset();
+      });
+
+      // Event delegation for action buttons
+      subjectList.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+
+        const card = btn.closest(".subject-card");
+
+        if (btn.classList.contains("delete-btn")) {
+          if (confirm("Are you sure you want to delete this subject?")) {
+            card.remove();
+          }
+        } else if (btn.classList.contains("view-btn")) {
+          const name = card.querySelector(".subject-name").textContent;
+          const code = card.querySelector(".subject-code").textContent;
+          const credits = card.querySelector(".subject-credits").textContent;
+          alert(`📚 Subject Details:\n\nName: ${name}\nCode: ${code}\nCredits: ${credits}`);
+        } else if (btn.classList.contains("edit-btn")) {
+          const name = card.querySelector(".subject-name").textContent;
+          const code = card.querySelector(".subject-code").textContent;
+          const credits = card.querySelector(".subject-credits").textContent.split(" ")[0];
+          const description = card.querySelector(".text-muted").textContent;
+
+          document.getElementById("subject-name").value = name;
+          document.getElementById("subject-code").value = code;
+          document.getElementById("subject-credits").value = credits;
+          document.getElementById("subject-description").value = description === "No description provided" ? "" : description;
+
+          card.remove();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

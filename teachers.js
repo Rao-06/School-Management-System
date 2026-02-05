@@ -52,6 +52,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     tableBody.appendChild(row);
     form.reset();
+    
+    // Show success message
+    showSuccessMessage('Teacher added successfully!');
   });
 
   // Handle Edit, View, Delete
@@ -114,5 +117,17 @@ document.addEventListener("DOMContentLoaded", () => {
       .map(word => word[0].toUpperCase())
       .join("")
       .slice(0, 2);
+  }
+  
+  function showSuccessMessage(message) {
+    const alert = document.createElement('div');
+    alert.className = 'alert alert-success alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3';
+    alert.style.zIndex = '9999';
+    alert.innerHTML = `
+      ${message}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    document.body.appendChild(alert);
+    setTimeout(() => alert.remove(), 3000);
   }
 });

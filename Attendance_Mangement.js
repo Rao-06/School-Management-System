@@ -1,4 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
+    // Set today's date as default
+    const dateInput = document.getElementById("date-select");
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.value = today;
+  
     const studentList = document.getElementById("student-list");
     const studentCount = document.getElementById("student-count");
     const searchInput = document.getElementById("student-search");

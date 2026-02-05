@@ -43,6 +43,9 @@ document.addEventListener("DOMContentLoaded", () => {
   
       classList.appendChild(classItem);
       form.reset();
+      
+      // Show success message
+      showSuccessMessage('Class added successfully!');
     });
   
     // Event delegation for edit/view/delete buttons
@@ -82,7 +85,20 @@ document.addEventListener("DOMContentLoaded", () => {
     function handleDelete(item) {
       if (confirm("Are you sure you want to delete this class?")) {
         item.remove();
+        showSuccessMessage('Class deleted successfully!');
       }
+    }
+    
+    function showSuccessMessage(message) {
+      const alert = document.createElement('div');
+      alert.className = 'alert alert-success alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3';
+      alert.style.zIndex = '9999';
+      alert.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      `;
+      document.body.appendChild(alert);
+      setTimeout(() => alert.remove(), 3000);
     }
   });
   

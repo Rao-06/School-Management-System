@@ -1,4 +1,11 @@
 
+// Set today's date as default
+document.addEventListener("DOMContentLoaded", () => {
+  const dateInput = document.getElementById("report-date");
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.value = today;
+});
+
 const attendanceData = [
     { name: "Ali", roll: 101, status: "Present", date: "2023-11-15", class: "11th A" },
     { name: "Ahmad", roll: 102, status: "Present", date: "2023-11-15", class: "10th A" },

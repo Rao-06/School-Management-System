@@ -14,12 +14,26 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("student-roll").textContent = student.roll;
 
   const subjectList = document.getElementById("subject-list");
-  student.subjects.forEach(subject => {
-    const li = document.createElement("li");
-    li.textContent = subject;
-    li.classList.add("list-group-item");
-    subjectList.appendChild(li);
-  });
+  
+  // Check if subjects exist and display them
+  if (student.subjects && student.subjects.length > 0) {
+    student.subjects.forEach((subject, index) => {
+      const subjectItem = document.createElement("div");
+      subjectItem.className = "subject-item";
+      subjectItem.innerHTML = `
+        <div class="subject-icon">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="subject-details">
+          <div class="subject-name">${subject}</div>
+          <div class="subject-teacher">Teacher: Not assigned</div>
+        </div>
+      `;
+      subjectList.appendChild(subjectItem);
+    });
+  } else {
+    subjectList.innerHTML = '<p class="text-muted">No subjects enrolled</p>';
+  }
 });
 
 function logout() {
